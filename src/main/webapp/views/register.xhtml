@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+
+<h:head>
+    <title>Inscription</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #f4f4f1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e4e4e0;
+            border-radius: 14px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .card h2 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #111;
+            margin-bottom: 0.4rem;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #bbb;
+            margin: 1.5rem 0 0.75rem;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #f0f0ec;
+            margin: 1.5rem 0 0;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 0.75rem;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: #fafaf8;
+            border: 1px solid #e0e0db;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 14px;
+            color: #111;
+            font-family: inherit;
+            width: 100%;
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #aaa;
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.04);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+            line-height: 1.5;
+        }
+
+        .btn-submit {
+            width: 100%;
+            margin-top: 1.5rem;
+            background: #111;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 11px;
+            font-size: 14px;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: opacity 0.15s;
+        }
+
+        .btn-submit:hover { opacity: 0.8; }
+    </style>
+</h:head>
+
+<h:body>
+    <div class="card">
+        <h2>Créer un compte</h2>
+        <p class="subtitle">Rejoignez la plateforme en quelques secondes</p>
+
+        <h:form>
+
+            <p class="section-title">Identifiants</p>
+
+            <div class="form-group">
+                <label>Nom</label>
+                <h:inputText value="#{userBean.user.nom}" />
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <h:inputText value="#{userBean.user.email}" />
+            </div>
+
+            <div class="form-group">
+                <label>Mot de passe</label>
+                <h:inputSecret value="#{userBean.user.motDePasse}" />
+            </div>
+
+            <hr class="divider" />
+            <p class="section-title">Préférences de colocation</p>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Budget</label>
+                    <h:inputText value="#{userBean.user.budget}" />
+                </div>
+                <div class="form-group">
+                    <label>Propreté</label>
+                    <h:inputText value="#{userBean.user.proprete}" />
+                </div>
+                <div class="form-group">
+                    <label>Habitudes</label>
+                    <h:inputText value="#{userBean.user.habitudes}" />
+                </div>
+                <div class="form-group">
+                    <label>Horaires</label>
+                    <h:inputText value="#{userBean.user.horaires}" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <h:inputTextarea value="#{userBean.user.description}" />
+            </div>
+
+            <h:commandButton value="S'inscrire"
+                             action="#{userBean.save()}"
+                             styleClass="btn-submit" />
+
+        </h:form>
+    </div>
+</h:body>
+</html>
