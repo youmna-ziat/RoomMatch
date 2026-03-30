@@ -26,5 +26,8 @@
         <property name="hibernate.show_sql">true</property>
         <property name="hibernate.hbm2ddl.auto">update</property>
 
-        <mapping class="ma.tp.roommatch.model.User"/>    </session-factory>
+        <mapping class="ma.tp.roommatch.model.User"/>
+        <mapping class="ma.tp.roommatch.model.Request"/>
+
+    </session-factory>
 </hibernate-configuration>

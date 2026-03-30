@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+
+<h:head>
+    <title>RoomMatch</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #f0f4f3;
+            min-height: 100vh;
+        }
+
+        /* ── NAV ── */
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.1rem 3rem;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8e6;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-brand {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0d3d36;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links li {
+            font-size: 14px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .nav-links li.active {
+            color: #0d3d36;
+            font-weight: 600;
+            border-bottom: 2px solid #0d3d36;
+            padding-bottom: 2px;
+        }
+
+        .nav-actions { display: flex; gap: 0.75rem; align-items: center; }
+
+        .btn-ghost {
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-family: inherit;
+            text-decoration: none;
+        }
+
+        .btn-ghost:hover { background: #f0f4f3; }
+
+        .btn-primary {
+            background: #0d3d36;
+            color: #ffffff;
+            border: none;
+            border-radius: 50px;
+            padding: 9px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover { opacity: 0.85; }
+
+        .btn-outline {
+            background: #ffffff;
+            color: #0d3d36;
+            border: 1.5px solid #0d3d36;
+            border-radius: 50px;
+            padding: 9px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline:hover { background: #f0f4f3; }
+
+        /* ── HERO ── */
+        .hero {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 5rem 3rem 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ffffff;
+            border: 1px solid #dde5e3;
+            border-radius: 50px;
+            padding: 5px 14px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: #0d3d36;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            font-weight: 800;
+            color: #0d3d36;
+            line-height: 1.1;
+            margin-bottom: 1.25rem;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            max-width: 360px;
+        }
+
+        .hero-btns { display: flex; gap: 0.75rem; align-items: center; }
+
+        .btn-arrow::after { content: " →"; }
+
+        /* Social proof */
+        .social-proof {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 2rem;
+        }
+
+        .avatars { display: flex; }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            margin-left: -8px;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        .avatar:first-child { margin-left: 0; }
+        .av1 { background: #c0392b; }
+        .av2 { background: #2980b9; }
+        .av3 { background: #8e44ad; }
+
+        .social-proof p {
+            font-size: 13px;
+            color: #666;
+            margin: 0;
+        }
+
+        .social-proof strong { color: #0d3d36; }
+
+        /* ── HERO RIGHT — stat cards ── */
+        .hero-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 0.75rem;
+            position: relative;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border: 1px solid #e2e8e6;
+            border-radius: 14px;
+            padding: 1.25rem 1.5rem;
+        }
+
+        .stat-card.dark {
+            background: #0d3d36;
+            border-color: #0d3d36;
+        }
+
+        .stat-card.terra {
+            background: #a0522d;
+            border-color: #a0522d;
+        }
+
+        .stat-card .stat-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-card.dark .stat-label,
+        .stat-card.terra .stat-label { color: rgba(255,255,255,0.65); }
+
+        .stat-card .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: #0d3d36;
+            letter-spacing: -1px;
+        }
+
+        .stat-card.dark .stat-value,
+        .stat-card.terra .stat-value { color: #ffffff; }
+
+        .stat-card .stat-sub {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 2px;
+        }
+
+        .stat-card.dark .stat-sub,
+        .stat-card.terra .stat-sub { color: rgba(255,255,255,0.55); }
+
+        .stat-card .stat-icon {
+            font-size: 20px;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card.span2 { grid-column: 1 / -1; }
+
+        /* ── FEATURES ── */
+        .features {
+            max-width: 1000px;
+            margin: 1rem auto 4rem;
+            padding: 0 3rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border: 1px solid #e2e8e6;
+            border-radius: 14px;
+            padding: 1.5rem;
+        }
+
+        .feature-icon {
+            font-size: 22px;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0d3d36;
+            margin-bottom: 0.4rem;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: #888;
+            line-height: 1.6;
+            margin: 0;
+        }
+    </style>
+</h:head>
+
+<h:body>
+
+    <!-- NAV -->
+    <nav>
+        <span class="nav-brand">RoomMatch</span>
+
+        <ul class="nav-links">
+            <li class="active">Home</li>
+            <li>Results</li>
+            <li>Requests</li>
+        </ul>
+
+        <div class="nav-actions">
+
+            <!-- SI NON CONNECTÉ -->
+            <h:panelGroup rendered="#{userBean.loggedUser == null}">
+                <h:link outcome="/views/login.xhtml" value="Log In" styleClass="btn-ghost" />
+                <h:link outcome="/views/register.xhtml" value="Sign Up" styleClass="btn-primary" />
+            </h:panelGroup>
+
+            <!-- SI CONNECTÉ -->
+            <h:panelGroup rendered="#{userBean.loggedUser != null}">
+                <span>Bonjour #{userBean.loggedUser.nom}</span>
+
+                <h:form>
+                    <h:commandButton value="Logout"
+                                     action="#{userBean.logout}"
+                                     styleClass="btn-outline" />
+                </h:form>
+            </h:panelGroup>
+
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+
+        <!-- LEFT -->
+        <div>
+            <div class="hero-badge">&#10022; The new standard for shared living</div>
+
+            <h1>Find Your Perfect Roommate</h1>
+
+            <p>
+                Finding a home is personal. We use empathetic curation and
+                lifestyle matching to connect you with people who share your
+                rhythm, not just your rent.
+            </p>
+
+            <div class="hero-btns">
+                <h:link outcome="/views/register.xhtml"
+                        value="Get Started Free"
+                        styleClass="btn-primary btn-arrow" />
+                <h:link outcome="/views/login.xhtml"
+                        value="Se connecter"
+                        styleClass="btn-outline" />
+            </div>
+
+            <div class="social-proof">
+                <div class="avatars">
+                    <div class="avatar av1">A</div>
+                    <div class="avatar av2">B</div>
+                    <div class="avatar av3">C</div>
+                </div>
+                <p><strong>2,400+</strong> students matched this month</p>
+            </div>
+        </div>
+
+        <!-- RIGHT — stat cards -->
+        <div class="hero-visual">
+            <div class="stat-card terra">
+                <div class="stat-icon">&#9829;</div>
+                <div class="stat-label">Match score</div>
+                <div class="stat-value">94%</div>
+                <div class="stat-sub">Compatibility first</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">&#127968;</div>
+                <div class="stat-label">Disponibilités</div>
+                <div class="stat-value">120+</div>
+                <div class="stat-sub">Logements actifs</div>
+            </div>
+
+            <div class="stat-card dark span2">
+                <div class="stat-label">Match success</div>
+                <div class="stat-value">98%</div>
+                <div class="stat-sub">Taux de satisfaction global</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FEATURE CARDS -->
+    <div class="features">
+        <div class="feature-card">
+            <div class="feature-icon">&#128269;</div>
+            <h3>Matching intelligent</h3>
+            <p>Notre algorithme analyse vos habitudes et préférences pour des suggestions précises.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128100;</div>
+            <h3>Profils vérifiés</h3>
+            <p>Chaque utilisateur est vérifié pour garantir une communauté de confiance.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128274;</div>
+            <h3>100% sécurisé</h3>
+            <p>Vos données personnelles sont protégées et ne sont jamais partagées sans consentement.</p>
+        </div>
+    </div>
+
+</h:body>
+</html>

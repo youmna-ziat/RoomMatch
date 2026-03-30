@@ -1,0 +1,452 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<h:head>
+    <title>RoomMatch — Your Matches</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', system-ui, sans-serif;
+            background: #f5f7f6;
+            min-height: 100vh;
+            color: #1a1a1a;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 3rem;
+            background: #fff;
+            border-bottom: 1px solid #e4eae8;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-brand {
+            font-size: 19px;
+            font-weight: 800;
+            color: #0d3d36;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .nav-brand::before {
+            content: '';
+            width: 8px; height: 8px;
+            background: #1d9e75;
+            border-radius: 50%;
+        }
+
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links li { font-size: 14px; color: #666; cursor: pointer; }
+        .nav-links li.active {
+            color: #0d3d36;
+            font-weight: 700;
+            border-bottom: 2px solid #0d3d36;
+            padding-bottom: 3px;
+        }
+
+        .nav-right { display: flex; align-items: center; gap: 1rem; }
+
+        .search-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f5f7f6;
+            border: 1px solid #e4eae8;
+            border-radius: 50px;
+            padding: 7px 14px;
+        }
+
+        .search-wrap input {
+            background: none;
+            border: none;
+            outline: none;
+            font-size: 13px;
+            color: #444;
+            font-family: inherit;
+            width: 140px;
+        }
+
+        .search-wrap input::placeholder { color: #aaa; }
+
+        .profile-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            border: 1px solid #e4eae8;
+            border-radius: 50px;
+            padding: 5px 14px 5px 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #0d3d36;
+            text-decoration: none;
+        }
+
+        .profile-avatar {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: #0d3d36;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-header {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 3rem 3rem 1.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            font-weight: 800;
+            color: #0d3d36;
+            letter-spacing: -1.5px;
+            line-height: 1.05;
+            margin-bottom: 0.6rem;
+        }
+
+        .page-header p {
+            font-size: 14.5px;
+            color: #7a8e8a;
+            line-height: 1.65;
+            max-width: 480px;
+        }
+
+        .toolbar {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 0.75rem 3rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .toolbar-left { display: flex; gap: 0.5rem; align-items: center; }
+
+        .btn-filter {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: #0d3d36;
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .sort-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            border: 1px solid #e4eae8;
+            border-radius: 50px;
+            padding: 7px 14px;
+            font-size: 13px;
+            color: #444;
+        }
+
+        .sort-pill strong { color: #0d3d36; font-weight: 700; }
+        .toolbar-right { font-size: 13px; color: #999; }
+        .toolbar-right strong { color: #0d3d36; }
+
+        .matches-grid {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 0 3rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .match-card {
+            background: #fff;
+            border: 1px solid #e4eae8;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .match-card:hover {
+            transform: translateY(-3px);
+            border-color: #c2d9d4;
+        }
+
+        .card-photo {
+            position: relative;
+            height: 200px;
+            background: #d4e6e1;
+            overflow: hidden;
+        }
+
+        .card-photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 800;
+            color: #0d3d36;
+            opacity: 0.25;
+        }
+
+        .match-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #0d3d36;
+            color: #fff;
+            border-radius: 50px;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .match-badge.high { background: #a0522d; }
+
+        .match-badge-dot {
+            width: 5px; height: 5px;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0.7;
+        }
+
+        .card-body { padding: 1.1rem 1.25rem; }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.25rem;
+        }
+
+        .card-name { font-size: 15px; font-weight: 700; color: #0d3d36; }
+
+        .card-budget-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: #aaa;
+            text-align: right;
+        }
+
+        .card-budget-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0d3d36;
+            text-align: right;
+        }
+
+        .card-role { font-size: 12.5px; color: #9aafab; margin-bottom: 0.75rem; }
+
+        .score-bar-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0.75rem;
+        }
+
+        .score-bar-track {
+            flex: 1;
+            height: 4px;
+            background: #e4eae8;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .score-bar-fill {
+            height: 100%;
+            background: #1d9e75;
+            border-radius: 2px;
+        }
+
+        .score-pct {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0d3d36;
+            min-width: 32px;
+            text-align: right;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #f0f7f5;
+            border: 1px solid #d4e6e1;
+            border-radius: 50px;
+            padding: 3px 9px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #0d5c4e;
+        }
+
+        .btn-send {
+            display: block;
+            width: 100%;
+            background: #0d3d36;
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 11px 0;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: opacity 0.15s;
+        }
+
+        .btn-send:hover { opacity: 0.82; }
+
+        .load-more-wrap { text-align: center; padding: 1rem 0 4rem; }
+
+        .btn-load-more {
+            background: #fff;
+            color: #0d3d36;
+            border: 1.5px solid #0d3d36;
+            border-radius: 50px;
+            padding: 11px 32px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.15s;
+        }
+
+        .btn-load-more:hover { background: #f0f7f5; }
+    </style>
+</h:head>
+
+<h:body>
+
+    <h:messages style="color:green; margin:10px;" />
+
+    <f:metadata>
+        <f:viewAction action="#{userBean.checkLogin}" />
+    </f:metadata>
+
+    <nav>
+        <span class="nav-brand">RoomMatch</span>
+        <ul class="nav-links">
+            <li><h:link outcome="/views/index.xhtml" value="Home" /></li>
+            <li class="active"><h:link outcome="/views/dashboard.xhtml" value="Results" /></li>
+            <li><h:link outcome="/views/requests.xhtml" value="Requests" /></li>
+        </ul>
+        <div class="nav-right">
+            <div class="search-wrap">
+                <span>&#128269;</span>
+                <input type="text" placeholder="Search matches..." />
+            </div>
+            <h:link outcome="/views/profile.xhtml" styleClass="profile-pill">
+                <div class="profile-avatar">
+                    #{userBean.loggedUser.nom.substring(0,1)}
+                </div>
+                #{userBean.loggedUser.nom}
+            </h:link>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>Your Curated Matches.</h1>
+        <p>We've analyzed behavioral data points to find students who share your
+            rhythm. These individuals aren't just roommates — they're potential lifelong friends.</p>
+    </div>
+
+    <div class="toolbar">
+        <div class="toolbar-left">
+            <button class="btn-filter">&#9776; Filter Criteria</button>
+            <div class="sort-pill">Sorted by : <strong>Compatibility %</strong></div>
+        </div>
+        <div class="toolbar-right">
+            Showing <strong>#{userBean.matches != null ? userBean.matches.size() : 0}</strong> potential matches
+        </div>
+    </div>
+
+    <div class="matches-grid">
+        <ui:repeat value="#{userBean.matches}" var="u">
+            <div class="match-card">
+
+                <div class="card-photo">
+                    <div class="card-photo-placeholder">
+                        #{u.nom.substring(0,1)}
+                    </div>
+                    <div class="match-badge #{userBean.getScore(u) >= 90 ? 'high' : 'medium'}">
+                        <span class="match-badge-dot"></span>
+                        MATCH #{userBean.getScore(u)}%
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-top">
+                        <div>
+                            <div class="card-name">#{u.nom}</div>
+                            <div class="card-role">#{u.habitudes}</div>
+                        </div>
+                        <div>
+                            <div class="card-budget-label">Budget</div>
+                            <div class="card-budget-value">#{u.budget}/mo</div>
+                        </div>
+                    </div>
+
+                    <div class="score-bar-wrap">
+                        <div class="score-bar-track">
+                            <div class="score-bar-fill"
+                                 style="width: #{userBean.getScore(u)}%;"></div>
+                        </div>
+                        <span class="score-pct">#{userBean.getScore(u)}%</span>
+                    </div>
+
+                    <div class="card-tags">
+                        <span class="tag">&#10003; #{u.proprete}</span>
+                        <span class="tag">&#10003; #{u.habitudes}</span>
+                    </div>
+
+                    <h:form>
+                        <h:commandButton value="Send Request"
+                                         action="#{userBean.sendRequest(u)}"
+                                         styleClass="btn-send" />
+                    </h:form>
+                </div>
+
+            </div>
+        </ui:repeat>
+    </div>
+
+    <div class="load-more-wrap">
+        <button class="btn-load-more">Load More Compatible Profiles</button>
+    </div>
+
+</h:body>
+</html>
