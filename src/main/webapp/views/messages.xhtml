@@ -1,0 +1,416 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:svg="http://www.w3.org/2000/svg">
+
+<h:head>
+    <title>RoomMatch — Messages</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap');
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'DM Sans',system-ui,sans-serif;background:#f5f7f6;min-height:100vh;color:#1a1a1a}
+
+        /* ── NAV ── */
+        nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;background:#fff;border-bottom:1px solid #e4eae8;position:sticky;top:0;z-index:10}
+        .nav-brand{font-size:19px;font-weight:800;color:#0d3d36;letter-spacing:-.5px;display:flex;align-items:center;gap:7px;text-decoration:none}
+        .nav-brand::before{content:'';width:8px;height:8px;background:#1d9e75;border-radius:50%;flex-shrink:0}
+        .nav-links{display:flex;gap:2rem;list-style:none}
+        .nav-links li{font-size:14px;color:#666}
+        .nav-links li.active{color:#0d3d36;font-weight:700;border-bottom:2px solid #0d3d36;padding-bottom:3px}
+        .nav-links a{text-decoration:none;color:inherit;font-weight:500}
+        .nav-links a:hover{color:#0d3d36}
+        .nav-right{display:flex;align-items:center;gap:1rem}
+        .profile-pill{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e4eae8;border-radius:50px;padding:4px 14px 4px 4px;font-size:13px;font-weight:600;color:#0d3d36;text-decoration:none;transition:border-color .15s}
+        .profile-pill:hover{border-color:#0d3d36}
+        .profile-pic{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#0d3d36;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+        .profile-pic img{width:100%;height:100%;object-fit:cover}
+
+        /* ── PAGE LAYOUT ── */
+        .page{max-width:1000px;margin:2rem auto;padding:0 2rem 4rem;display:grid;grid-template-columns:300px 1fr;gap:1.25rem;height:calc(100vh - 140px)}
+
+        /* ── CONVERSATION LIST ── */
+        .conv-panel{background:#fff;border:1px solid #e4eae8;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+        .conv-header{padding:1.25rem 1.25rem .875rem;border-bottom:1px solid #f0f4f3;flex-shrink:0}
+        .conv-header h2{font-size:16px;font-weight:800;color:#0d3d36}
+        .conv-header span{font-size:12px;color:#aaa;margin-top:2px;display:block}
+        .conv-list{flex:1;overflow-y:auto}
+        .conv-list::-webkit-scrollbar{width:3px}
+        .conv-list::-webkit-scrollbar-thumb{background:#e4eae8;border-radius:2px}
+        .conv-item{display:flex;align-items:center;gap:11px;padding:12px 1.25rem;cursor:pointer;border-bottom:1px solid #f8f9f9;transition:background .12s;position:relative}
+        .conv-item:hover{background:#f8faf9}
+        .conv-item.active{background:#f0f9f5;border-right:3px solid #1d9e75}
+        .conv-av{width:44px;height:44px;border-radius:12px;background:#d4e6e1;color:#0d3d36;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+        .conv-av img{width:100%;height:100%;object-fit:cover}
+        .conv-info{flex:1;min-width:0}
+        .conv-name{font-size:14px;font-weight:700;color:#0d3d36;margin-bottom:2px}
+        .conv-preview{font-size:12px;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .conv-time{font-size:10px;color:#ccc;margin-left:auto;flex-shrink:0;align-self:flex-start;margin-top:2px}
+        .conv-unread{width:8px;height:8px;background:#1d9e75;border-radius:50%;position:absolute;right:1.25rem;bottom:12px}
+        .conv-empty{text-align:center;padding:3rem 1rem;color:#aaa;font-size:13px}
+
+        /* ── CHAT AREA ── */
+        .chat-area{background:#fff;border:1px solid #e4eae8;border-radius:20px;display:flex;flex-direction:column;overflow:hidden}
+        .chat-no-select{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:1rem;color:#c0c8c6}
+        .chat-no-select svg{opacity:.4}
+        .chat-no-select p{font-size:14px;font-weight:600}
+
+        .chat-head{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;border-bottom:1px solid #f0f4f3;flex-shrink:0}
+        .chat-head-left{display:flex;align-items:center;gap:10px}
+        .chat-head-av{width:38px;height:38px;border-radius:10px;background:#d4e6e1;color:#0d3d36;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;overflow:hidden}
+        .chat-head-av img{width:100%;height:100%;object-fit:cover}
+        .chat-head-name{font-size:14px;font-weight:700;color:#0d3d36}
+        .chat-head-status{font-size:11px;color:#1d9e75;font-weight:600;display:flex;align-items:center;gap:4px;margin-top:1px}
+        .chat-head-status::before{content:'';width:6px;height:6px;background:#1d9e75;border-radius:50%}
+        .chat-score{background:#f0f9f5;border:1px solid #c8eedd;border-radius:50px;padding:4px 12px;font-size:11px;font-weight:700;color:#085041}
+
+        .chat-msgs{flex:1;overflow-y:auto;padding:1rem 1.25rem;display:flex;flex-direction:column;gap:6px;background:#f9fbfb}
+        .chat-msgs::-webkit-scrollbar{width:3px}
+        .chat-msgs::-webkit-scrollbar-thumb{background:#e4eae8;border-radius:2px}
+
+        .msg-row{display:flex;flex-direction:column}
+        .msg-row.mine{align-items:flex-end}
+        .msg-row.theirs{align-items:flex-start}
+        .msg-bubble{max-width:68%;padding:9px 13px;border-radius:16px;font-size:13.5px;line-height:1.5;word-break:break-word}
+        .msg-bubble.mine{background:#0d3d36;color:#fff;border-bottom-right-radius:3px}
+        .msg-bubble.theirs{background:#fff;color:#1a1a1a;border:1px solid #e8edec;border-bottom-left-radius:3px}
+        .msg-meta{font-size:10px;color:#bbb;margin-top:3px;padding:0 3px;display:flex;align-items:center;gap:3px}
+        .msg-meta.mine{justify-content:flex-end}
+        .msg-check{color:#1d9e75}
+        .chat-date-sep{text-align:center;font-size:10px;color:#c0c8c6;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:8px 0}
+
+        .chat-input-row{display:flex;align-items:flex-end;gap:8px;padding:.875rem 1.25rem;border-top:1px solid #f0f4f3;flex-shrink:0}
+        .chat-ta{flex:1;background:#f5f7f6;border:1.5px solid #e4eae8;border-radius:12px;padding:9px 13px;font-size:13.5px;font-family:'DM Sans',sans-serif;color:#1a1a1a;outline:none;resize:none;min-height:40px;max-height:110px;line-height:1.4;transition:border-color .15s}
+        .chat-ta:focus{border-color:#0d3d36}
+        .chat-ta::placeholder{color:#c0c8c6}
+        .send-btn{width:40px;height:40px;background:#0d3d36;border:none;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:opacity .15s}
+        .send-btn:hover{opacity:.82}
+        .send-btn:active{transform:scale(.95)}
+    </style>
+</h:head>
+
+<h:body>
+    <f:metadata>
+        <f:viewAction action="#{userBean.checkLogin}" />
+    </f:metadata>
+
+    <!-- NAV -->
+    <nav>
+        <h:link outcome="/index.xhtml" styleClass="nav-brand">RoomMatch</h:link>
+        <ul class="nav-links">
+            <li><h:link outcome="/views/dashboard.xhtml" value="Results" /></li>
+            <li><h:link outcome="/views/requests.xhtml" value="Requests" /></li>
+            <li class="active">Messages</li>
+        </ul>
+        <div class="nav-right">
+            <h:link outcome="/views/profile.xhtml" styleClass="profile-pill">
+                <div class="profile-pic" id="navPic">#{userBean.loggedUser.nom.substring(0,1)}</div>
+                #{userBean.loggedUser.nom}
+            </h:link>
+        </div>
+    </nav>
+
+    <!-- PAGE -->
+    <div class="page">
+
+        <!-- LEFT: conversation list -->
+        <div class="conv-panel">
+            <div class="conv-header">
+                <h2>Messages</h2>
+                <span id="convCount">Loading...</span>
+            </div>
+            <div class="conv-list" id="convList">
+                <div class="conv-empty">Loading conversations...</div>
+            </div>
+        </div>
+
+        <!-- RIGHT: active chat -->
+        <div class="chat-area" id="chatArea">
+            <div class="chat-no-select" id="noSelect">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <p>Select a conversation to start messaging</p>
+            </div>
+            <div id="chatInner" style="display:none;flex-direction:column;height:100%">
+                <div class="chat-head">
+                    <div class="chat-head-left">
+                        <div class="chat-head-av" id="chatHeadAv">?</div>
+                        <div>
+                            <div class="chat-head-name" id="chatHeadName">—</div>
+                            <div class="chat-head-status">Connected · Match accepted</div>
+                        </div>
+                    </div>
+                    <div class="chat-score" id="chatScore"></div>
+                </div>
+                <div class="chat-msgs" id="chatMsgs"></div>
+                <div class="chat-input-row">
+                    <textarea class="chat-ta" id="chatInput" placeholder="Write a message... (Enter to send)" rows="1"
+                              onkeydown="handleKey(event)" oninput="autoGrow(this)"></textarea>
+                    <button class="send-btn" onclick="sendMsg()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inject all accepted conversation metadata via JSF at page load -->
+    <ui:repeat value="#{userBean.receivedRequests}" var="rx">
+        <h:panelGroup rendered="#{rx.status == 'ACCEPTED'}">
+            <script>//<![CDATA[
+            (function(){
+                try {
+                    var meta = {
+                        userAId:      '#{rx.sender.id}',
+                        userAName:    '#{rx.sender.nom}',
+                        userAInitial: '#{rx.sender.nom.substring(0,1)}',
+                        userBId:      '#{rx.receiver.id}',
+                        userBName:    '#{rx.receiver.nom}',
+                        userBInitial: '#{rx.receiver.nom.substring(0,1)}',
+                        score:        '#{userBean.getScore(rx.sender)}'
+                    };
+                    localStorage.setItem('rm_meta_req_#{rx.id}', JSON.stringify(meta));
+                    if (!localStorage.getItem('rm_chat_req_#{rx.id}')) {
+                        localStorage.setItem('rm_chat_req_#{rx.id}', '[]');
+                    }
+                } catch(e){}
+            })();
+            //]]></script>
+        </h:panelGroup>
+    </ui:repeat>
+    <ui:repeat value="#{userBean.sentRequests}" var="sx">
+        <h:panelGroup rendered="#{sx.status == 'ACCEPTED'}">
+            <script>//<![CDATA[
+            (function(){
+                try {
+                    var meta = {
+                        userAId:      '#{sx.sender.id}',
+                        userAName:    '#{sx.sender.nom}',
+                        userAInitial: '#{sx.sender.nom.substring(0,1)}',
+                        userBId:      '#{sx.receiver.id}',
+                        userBName:    '#{sx.receiver.nom}',
+                        userBInitial: '#{sx.receiver.nom.substring(0,1)}',
+                        score:        '#{userBean.getScore(sx.receiver)}'
+                    };
+                    localStorage.setItem('rm_meta_req_#{sx.id}', JSON.stringify(meta));
+                    if (!localStorage.getItem('rm_chat_req_#{sx.id}')) {
+                        localStorage.setItem('rm_chat_req_#{sx.id}', '[]');
+                    }
+                } catch(e){}
+            })();
+            //]]></script>
+        </h:panelGroup>
+    </ui:repeat>
+
+    <script>//<![CDATA[
+    var ME_ID   = '#{userBean.loggedUser.id}';
+    var ME_NAME = '#{userBean.loggedUser.nom}';
+    var ME_INIT = '#{userBean.loggedUser.nom.substring(0,1)}';
+
+    var activeRoomKey = null;
+    var activePeer    = null;
+    var pollTimer     = null;
+
+    // ── Restore profile photo ──
+    (function(){
+        try {
+            var saved = sessionStorage.getItem('rm_avatar');
+            if (saved) {
+                var el = document.getElementById('navPic');
+                if (el) el.innerHTML = '<img src="' + saved + '" alt=""/>';
+            }
+        } catch(e){}
+    })();
+
+    // ── Load all accepted conversations from localStorage ──
+    function getAllConversations() {
+        var convs = [];
+        try {
+            for (var i = 0; i < localStorage.length; i++) {
+                var key = localStorage.key(i);
+                if (!key || key.indexOf('rm_chat_req_') !== 0) continue;
+                var meta = null;
+                try { meta = JSON.parse(localStorage.getItem(key.replace('rm_chat_req_','rm_meta_req_')) || 'null'); } catch(e){}
+                if (!meta) continue;
+                // Only show if current user is part of this conversation
+                if (meta.userAId !== ME_ID && meta.userBId !== ME_ID) continue;
+                var msgs = [];
+                try { msgs = JSON.parse(localStorage.getItem(key) || '[]'); } catch(e){}
+                var last = msgs.length ? msgs[msgs.length-1] : null;
+                var peer = (meta.userAId === ME_ID)
+                    ? { id: meta.userBId, name: meta.userBName, initial: meta.userBInitial }
+                    : { id: meta.userAId, name: meta.userAName, initial: meta.userAInitial };
+                convs.push({ key: key, meta: meta, peer: peer, last: last, msgs: msgs });
+            }
+        } catch(e){}
+        convs.sort(function(a,b){
+            var at = a.last ? a.last.ts : 0;
+            var bt = b.last ? b.last.ts : 0;
+            return bt - at;
+        });
+        return convs;
+    }
+
+    function renderConvList() {
+        var convs = getAllConversations();
+        var el = document.getElementById('convList');
+        var count = document.getElementById('convCount');
+        count.textContent = convs.length + ' conversation' + (convs.length !== 1 ? 's' : '');
+        if (convs.length === 0) {
+            el.innerHTML = '<div class="conv-empty">No conversations yet.<br/>Accept a request to start chatting.</div>';
+            return;
+        }
+        el.innerHTML = '';
+        convs.forEach(function(c) {
+            var div = document.createElement('div');
+            div.className = 'conv-item' + (activeRoomKey === c.key ? ' active' : '');
+            var preview = c.last ? c.last.text.substring(0,40) + (c.last.text.length > 40 ? '…' : '') : 'No messages yet';
+            var time = c.last ? formatTime(c.last.ts) : '';
+            var hasUnread = c.last && c.last.senderId !== ME_ID;
+            div.innerHTML =
+                '<div class="conv-av">' + c.peer.initial + '</div>' +
+                '<div class="conv-info">' +
+                '<div class="conv-name">' + esc(c.peer.name) + '</div>' +
+                '<div class="conv-preview">' + esc(preview) + '</div>' +
+                '</div>' +
+                '<div class="conv-time">' + time + '</div>' +
+                (hasUnread && activeRoomKey !== c.key ? '<div class="conv-unread"></div>' : '');
+            div.onclick = (function(conv){ return function(){ openConv(conv); }; })(c);
+            el.appendChild(div);
+        });
+    }
+
+    function formatTime(ts) {
+        if (!ts) return '';
+        var d = new Date(ts);
+        var now = new Date();
+        if (d.toDateString() === now.toDateString()) {
+            return pad(d.getHours()) + ':' + pad(d.getMinutes());
+        }
+        return d.getDate() + '/' + (d.getMonth()+1);
+    }
+
+    function pad(n){ return n < 10 ? '0'+n : ''+n; }
+    function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    // ── Open a conversation ──
+    function openConv(conv) {
+        activeRoomKey = conv.key;
+        activePeer    = conv.peer;
+        renderConvList();
+
+        document.getElementById('noSelect').style.display = 'none';
+        var inner = document.getElementById('chatInner');
+        inner.style.display = 'flex';
+
+        document.getElementById('chatHeadAv').textContent   = conv.peer.initial;
+        document.getElementById('chatHeadName').textContent = conv.peer.name;
+        var score = conv.meta.score ? conv.meta.score + '% match' : 'Match accepted';
+        document.getElementById('chatScore').textContent    = score;
+
+        renderMsgs();
+        clearInterval(pollTimer);
+        pollTimer = setInterval(function(){
+            if (activeRoomKey) renderMsgs();
+        }, 1200);
+        setTimeout(function(){ document.getElementById('chatInput').focus(); }, 50);
+    }
+
+    // ── Render messages (only mine perspective) ──
+    function renderMsgs() {
+        var msgs = [];
+        try { msgs = JSON.parse(localStorage.getItem(activeRoomKey) || '[]'); } catch(e){}
+        var box = document.getElementById('chatMsgs');
+        var wasBottom = box.scrollHeight - box.scrollTop <= box.clientHeight + 40;
+        box.innerHTML = '';
+
+        if (msgs.length === 0) {
+            var sep = document.createElement('div');
+            sep.className = 'chat-date-sep';
+            sep.textContent = 'Start of conversation';
+            box.appendChild(sep);
+        }
+
+        var lastDate = '';
+        msgs.forEach(function(m) {
+            var dateStr = new Date(m.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+            if (dateStr !== lastDate) {
+                var ds = document.createElement('div');
+                ds.className = 'chat-date-sep';
+                ds.textContent = dateStr;
+                box.appendChild(ds);
+                lastDate = dateStr;
+            }
+            // From MY perspective: mine = I sent it
+            var isMine = (m.senderId === ME_ID);
+            var row = document.createElement('div');
+            row.className = 'msg-row ' + (isMine ? 'mine' : 'theirs');
+            var bubble = document.createElement('div');
+            bubble.className = 'msg-bubble ' + (isMine ? 'mine' : 'theirs');
+            bubble.textContent = m.text;
+            row.appendChild(bubble);
+            var meta = document.createElement('div');
+            meta.className = 'msg-meta ' + (isMine ? 'mine' : 'theirs');
+            var t = new Date(m.ts);
+            meta.textContent = pad(t.getHours()) + ':' + pad(t.getMinutes());
+            if (isMine) {
+                meta.innerHTML += ' <span class="msg-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>';
+            }
+            row.appendChild(meta);
+            box.appendChild(row);
+        });
+
+        if (wasBottom) box.scrollTop = box.scrollHeight;
+    }
+
+    // ── Send message ──
+    function sendMsg() {
+        var input = document.getElementById('chatInput');
+        var text  = input.value.trim();
+        if (!text || !activeRoomKey) return;
+        var msgs = [];
+        try { msgs = JSON.parse(localStorage.getItem(activeRoomKey) || '[]'); } catch(e){}
+        msgs.push({ senderId: ME_ID, text: text, ts: Date.now() });
+        localStorage.setItem(activeRoomKey, JSON.stringify(msgs));
+        input.value = '';
+        input.style.height = '';
+        renderMsgs();
+        renderConvList();
+    }
+
+    function handleKey(e) {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); }
+    }
+    function autoGrow(el) {
+        el.style.height = '';
+        el.style.height = Math.min(el.scrollHeight, 110) + 'px';
+    }
+
+    // ── Init: use setTimeout to ensure all inline JSF scripts have executed first ──
+    setTimeout(function() {
+        renderConvList();
+
+        // ── Auto-open if URL has ?req= param ──
+        var params = new URLSearchParams(window.location.search);
+        var reqId  = params.get('req');
+        if (reqId) {
+            var key  = 'rm_chat_req_' + reqId;
+            var meta = null;
+            try { meta = JSON.parse(localStorage.getItem('rm_meta_req_' + reqId) || 'null'); } catch(e){}
+            if (meta && (meta.userAId === ME_ID || meta.userBId === ME_ID)) {
+                var msgs = [];
+                try { msgs = JSON.parse(localStorage.getItem(key) || '[]'); } catch(e){}
+                var peer = (meta.userAId === ME_ID)
+                    ? { id: meta.userBId, name: meta.userBName, initial: meta.userBInitial }
+                    : { id: meta.userAId, name: meta.userAName, initial: meta.userAInitial };
+                openConv({ key: key, meta: meta, peer: peer, msgs: msgs });
+            }
+        }
+    }, 100);
+
+    setInterval(renderConvList, 3000);
+    //]]></script>
+
+</h:body>
+</html>

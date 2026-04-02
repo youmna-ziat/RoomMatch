@@ -1,189 +1,40 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="http://xmlns.jcp.org/jsf/html">
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:svg="http://www.w3.org/2000/svg">
 
 <h:head>
-    <title>Inscription</title>
+    <title>Inscription — RoomMatch</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background: #f0f4f3;
-            min-height: 100vh;
-            padding: 2rem;
-        }
-
-        /* ── NAV ── */
-        .nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            max-width: 860px;
-            margin: 0 auto 2.5rem;
-        }
-
-        .nav-brand {
-            font-size: 18px;
-            font-weight: 700;
-            color: #0d3d36;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            font-size: 14px;
-            color: #555;
-            list-style: none;
-        }
-
-        .nav-links .active {
-            color: #0d3d36;
-            font-weight: 600;
-            border-bottom: 2px solid #0d3d36;
-            padding-bottom: 2px;
-        }
-
-        /* ── PAGE HEADER ── */
-        .page-header {
-            max-width: 860px;
-            margin: 0 auto 2rem;
-        }
-
-        .page-header h1 {
-            font-size: 38px;
-            font-weight: 800;
-            color: #0d3d36;
-            line-height: 1.1;
-            margin-bottom: 0.5rem;
-        }
-
-        .page-header p {
-            font-size: 14px;
-            color: #666;
-            max-width: 380px;
-            line-height: 1.6;
-        }
-
-        /* ── GRID LAYOUT ── */
-        .grid {
-            max-width: 860px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-
+        body { font-family: system-ui, -apple-system, sans-serif; background: #f0f4f3; min-height: 100vh; padding: 2rem; }
+        .nav { display: flex; align-items: center; justify-content: space-between; max-width: 860px; margin: 0 auto 2.5rem; }
+        .nav-brand { font-size: 18px; font-weight: 700; color: #0d3d36; text-decoration: none; }
+        .nav-links { display: flex; gap: 2rem; font-size: 14px; color: #555; list-style: none; }
+        .nav-links a { text-decoration: none; color: inherit; }
+        .nav-links .active { color: #0d3d36; font-weight: 600; border-bottom: 2px solid #0d3d36; padding-bottom: 2px; }
+        .page-header { max-width: 860px; margin: 0 auto 2rem; }
+        .page-header h1 { font-size: 38px; font-weight: 800; color: #0d3d36; line-height: 1.1; margin-bottom: 0.5rem; }
+        .page-header p { font-size: 14px; color: #666; max-width: 380px; line-height: 1.6; }
+        .grid { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
         .grid .full { grid-column: 1 / -1; }
-
-        /* ── CARDS ── */
-        .pref-card {
-            background: #ffffff;
-            border: 1px solid #e2e8e6;
-            border-radius: 14px;
-            padding: 1.5rem;
-        }
-
-        .pref-card.accent {
-            background: #f0f4f3;
-        }
-
-        .pref-card .card-label {
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.07em;
-            text-transform: uppercase;
-            color: #888;
-            margin-bottom: 0.3rem;
-        }
-
-        .pref-card h3 {
-            font-size: 15px;
-            font-weight: 600;
-            color: #0d3d36;
-            margin-bottom: 1rem;
-        }
-
-        /* ── FORM ELEMENTS ── */
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            margin-bottom: 1rem;
-        }
-
+        .pref-card { background: #ffffff; border: 1px solid #e2e8e6; border-radius: 14px; padding: 1.5rem; }
+        .pref-card.accent { background: #f0f4f3; }
+        .pref-card .card-label { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #888; margin-bottom: 0.3rem; }
+        .pref-card h3 { font-size: 15px; font-weight: 600; color: #0d3d36; margin-bottom: 1rem; }
+        .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 1rem; }
         .form-group:last-child { margin-bottom: 0; }
-
-        .form-group label {
-            font-size: 12px;
-            font-weight: 600;
-            color: #555;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            background: #f7faf9;
-            border: 1px solid #dde5e3;
-            border-radius: 8px;
-            padding: 10px 14px;
-            font-size: 14px;
-            color: #111;
-            font-family: inherit;
-            width: 100%;
-            outline: none;
-            transition: border-color 0.15s, box-shadow 0.15s;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            border-color: #0d3d36;
-            box-shadow: 0 0 0 3px rgba(13,61,54,0.08);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 90px;
-            line-height: 1.5;
-        }
-
-        /* ── MESSAGES ── */
-        .messages-area {
-            grid-column: 1 / -1;
-            color: #c0392b;
-            font-size: 13px;
-        }
-
-        /* ── FOOTER BAR ── */
-        .footer-bar {
-            max-width: 860px;
-            margin: 1.5rem auto 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 1rem 0;
-            border-top: 1px solid #dde5e3;
-        }
-
-        .footer-bar p {
-            font-size: 13px;
-            color: #999;
-        }
-
-        .btn-submit {
-            background: #0d3d36;
-            color: #fff;
-            border: none;
-            border-radius: 50px;
-            padding: 12px 28px;
-            font-size: 14px;
-            font-weight: 600;
-            font-family: inherit;
-            cursor: pointer;
-            transition: opacity 0.15s;
-        }
-
+        .form-group label { font-size: 12px; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: 0.05em; }
+        .form-group input, .form-group select, .form-group textarea { background: #f7faf9; border: 1px solid #dde5e3; border-radius: 8px; padding: 10px 14px; font-size: 14px; color: #111; font-family: inherit; width: 100%; outline: none; transition: border-color 0.15s, box-shadow 0.15s; -webkit-appearance: none; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #0d3d36; box-shadow: 0 0 0 3px rgba(13,61,54,0.08); }
+        .form-group textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
+        .messages-area { grid-column: 1 / -1; color: #c0392b; font-size: 13px; }
+        .footer-bar { max-width: 860px; margin: 1.5rem auto 0; display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; border-top: 1px solid #dde5e3; }
+        .footer-bar p { font-size: 13px; color: #999; }
+        .footer-bar a { font-size: 13px; color: #0d3d36; font-weight: 600; }
+        .btn-submit { background: #0d3d36; color: #fff; border: none; border-radius: 50px; padding: 12px 28px; font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; transition: opacity 0.15s; }
         .btn-submit:hover { opacity: 0.85; }
     </style>
 </h:head>
@@ -192,12 +43,12 @@
 
     <!-- NAV -->
     <nav class="nav">
-        <span class="nav-brand">RoomMatch</span>
+        <h:link outcome="/index.xhtml" styleClass="nav-brand">RoomMatch</h:link>
         <ul class="nav-links">
-            <li>Home</li>
-            <li>Results</li>
-            <li>Requests</li>
-            <li class="active">&#128100; Inscription</li>
+            <li><h:link outcome="/index.xhtml" value="Home" /></li>
+            <li><h:link outcome="/views/dashboard.xhtml" value="Results" /></li>
+            <li><h:link outcome="/views/requests.xhtml" value="Requests" /></li>
+            <li class="active">Inscription</li>
         </ul>
     </nav>
 
@@ -208,7 +59,6 @@
     </div>
 
     <h:form>
-
         <div class="grid">
 
             <!-- Messages d'erreur -->
@@ -220,25 +70,18 @@
             <div class="pref-card full">
                 <p class="card-label">Identifiants</p>
                 <h3>Informations personnelles</h3>
-
                 <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.75rem;">
                     <div class="form-group">
                         <label>Nom</label>
-                        <h:inputText value="#{userBean.user.nom}"
-                                     required="true"
-                                     requiredMessage="Nom obligatoire" />
+                        <h:inputText value="#{userBean.user.nom}" required="true" requiredMessage="Nom obligatoire" />
                     </div>
                     <div class="form-group">
                         <label>Email</label>
-                        <h:inputText value="#{userBean.user.email}"
-                                     required="true"
-                                     requiredMessage="Email obligatoire" />
+                        <h:inputText value="#{userBean.user.email}" required="true" requiredMessage="Email obligatoire" />
                     </div>
                     <div class="form-group">
                         <label>Mot de passe</label>
-                        <h:inputSecret value="#{userBean.user.motDePasse}"
-                                       required="true"
-                                       requiredMessage="Mot de passe obligatoire" />
+                        <h:inputSecret value="#{userBean.user.motDePasse}" required="true" requiredMessage="Mot de passe obligatoire" />
                     </div>
                 </div>
             </div>
@@ -248,7 +91,7 @@
                 <p class="card-label">Finances</p>
                 <h3>Budget mensuel</h3>
                 <div class="form-group">
-                    <label>Montant maximum</label>
+                    <label>Montant maximum (MAD)</label>
                     <h:inputText value="#{userBean.user.budget}" />
                 </div>
             </div>
@@ -259,8 +102,12 @@
                 <h3>Niveau de propreté</h3>
                 <div class="form-group">
                     <label>Votre standard</label>
-                    <h:inputText value="#{userBean.user.proprete}"
-                                 required="true"/>
+                    <h:selectOneMenu value="#{userBean.user.proprete}" required="true">
+                        <f:selectItem itemLabel="— choisir —" itemValue="" />
+                        <f:selectItem itemLabel="Faible" itemValue="faible" />
+                        <f:selectItem itemLabel="Moyen" itemValue="moyen" />
+                        <f:selectItem itemLabel="Élevé" itemValue="élevé" />
+                    </h:selectOneMenu>
                 </div>
             </div>
 
@@ -269,8 +116,12 @@
                 <p class="card-label">Quotidien</p>
                 <h3>Habitudes de vie</h3>
                 <div class="form-group">
-                    <label>Décrivez vos habitudes</label>
-                    <h:inputText value="#{userBean.user.habitudes}" />
+                    <label>Vos habitudes</label>
+                    <h:selectOneMenu value="#{userBean.user.habitudes}">
+                        <f:selectItem itemLabel="— choisir —" itemValue="" />
+                        <f:selectItem itemLabel="Fumeur" itemValue="fumeur" />
+                        <f:selectItem itemLabel="Non-fumeur" itemValue="non-fumeur" />
+                    </h:selectOneMenu>
                 </div>
             </div>
 
@@ -280,7 +131,11 @@
                 <h3>Horaires</h3>
                 <div class="form-group">
                     <label>Vos horaires habituels</label>
-                    <h:inputText value="#{userBean.user.horaires}" />
+                    <h:selectOneMenu value="#{userBean.user.horaires}">
+                        <f:selectItem itemLabel="— choisir —" itemValue="" />
+                        <f:selectItem itemLabel="Matinal" itemValue="matinal" />
+                        <f:selectItem itemLabel="Nocturne" itemValue="nocturne" />
+                    </h:selectOneMenu>
                 </div>
             </div>
 
@@ -298,12 +153,11 @@
 
         <!-- FOOTER -->
         <div class="footer-bar">
-            <p>Vos informations sont sécurisées et confidentielles.</p>
+            <p>Déjà un compte ? <h:link outcome="/views/login.xhtml" value="Se connecter" /></p>
             <h:commandButton value="S'inscrire"
                              action="#{userBean.save}"
                              styleClass="btn-submit" />
         </div>
-
     </h:form>
 
 </h:body>

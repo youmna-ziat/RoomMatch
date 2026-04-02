@@ -11,7 +11,7 @@
         </property>
 
         <property name="hibernate.connection.url">
-            jdbc:mysql://localhost:3306/roommatch_db
+            jdbc:mysql://localhost:3306/roommatch_db?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true
         </property>
 
         <property name="hibernate.connection.username">root</property>
@@ -25,9 +25,15 @@
         <!-- Hibernate Options -->
         <property name="hibernate.show_sql">true</property>
         <property name="hibernate.hbm2ddl.auto">update</property>
+        <property name="hibernate.connection.characterEncoding">UTF-8</property>
+        <property name="hibernate.connection.useUnicode">true</property>
+
+        <!-- Connection pool basique -->
+        <property name="hibernate.connection.pool_size">5</property>
 
         <mapping class="ma.tp.roommatch.model.User"/>
         <mapping class="ma.tp.roommatch.model.Request"/>
+        <mapping class="ma.tp.roommatch.model.Room"/>
 
     </session-factory>
 </hibernate-configuration>

@@ -1,6 +1,5 @@
 package ma.tp.roommatch.bean;
 
-import jakarta.enterprise.context.RequestScoped;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Named;
 import jakarta.faces.application.FacesMessage;
@@ -20,7 +19,7 @@ import java.util.List;
 public class UserBean implements Serializable {
 
     private User user = new User();
-    private User loggedUser; // 👈 utilisateur connecté
+    private User loggedUser;
     private UserService userService = new UserService();
 
     private String email;
@@ -28,34 +27,21 @@ public class UserBean implements Serializable {
 
     // ================= GETTERS / SETTERS =================
 
-    public User getUser() {
-        return user;
-    }
+    public User getUser() { return user; }
+    public void setUser(User user) { this.user = user; }
 
-    public void setUser(User user) {
-        this.user = user;
-    }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-    public String getEmail() {
-        return email;
-    }
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
+    public User getLoggedUser() { return loggedUser; }
+    public void setLoggedUser(User loggedUser) { this.loggedUser = loggedUser; }
 
     // ================= REGISTER =================
 
     public String save() {
-
         if (userService.emailExists(user.getEmail())) {
             FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage(FacesMessage.SEVERITY_ERROR,
@@ -64,11 +50,10 @@ public class UserBean implements Serializable {
         }
 
         user.setMotDePasse(hashPassword(user.getMotDePasse()));
-
         userService.create(user);
 
-        loggedUser = user;   // 🔥 FIX
-        user = new User();   // 🔥 FIX
+        loggedUser = user;
+        user = new User();
 
         return "/views/dashboard.xhtml?faces-redirect=true";
     }
@@ -76,7 +61,6 @@ public class UserBean implements Serializable {
     // ================= LOGIN =================
 
     public String login() {
-
         if (email == null || password == null) {
             FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage("Champs obligatoires"));
@@ -84,20 +68,41 @@ public class UserBean implements Serializable {
         }
 
         String hashedPassword = hashPassword(password);
-
         User u = userService.findByEmailAndPassword(email, hashedPassword);
 
         if (u != null) {
-
-
             loggedUser = u;
-
             return "/views/dashboard.xhtml?faces-redirect=true";
         }
 
         FacesContext.getCurrentInstance().addMessage(null,
-                new FacesMessage("Email ou mot de passe incorrect"));
+                new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                        "Email ou mot de passe incorrect", null));
+        return null;
+    }
 
+    // ================= LOGOUT =================
+
+    public String logout() {
+        loggedUser = null;
+        user = new User();
+        email = null;
+        password = null;
+        // Invalider la session JSF
+        FacesContext.getCurrentInstance().getExternalContext().invalidateSession();
+        return "/index.xhtml?faces-redirect=true";
+    }
+
+    // ================= UPDATE PROFILE =================
+
+    public String updateProfile() {
+        if (loggedUser == null) {
+            return "/views/login.xhtml?faces-redirect=true";
+        }
+        userService.update(loggedUser);
+        FacesContext.getCurrentInstance().addMessage(null,
+                new FacesMessage(FacesMessage.SEVERITY_INFO,
+                        "Profil mis à jour avec succès !", null));
         return null;
     }
 
@@ -108,55 +113,25 @@ public class UserBean implements Serializable {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
             byte[] hash = md.digest(password.getBytes());
             StringBuilder hex = new StringBuilder();
-
             for (byte b : hash) {
                 hex.append(String.format("%02x", b));
             }
-
             return hex.toString();
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
 
-    public User getLoggedUser() {
-        return loggedUser;
-    }
+    // ================= CHECK INDEX (redirect if logged in) =================
 
-    public void setLoggedUser(User loggedUser) {
-        this.loggedUser = loggedUser;
-    }
-
-    public String logout() {
-        loggedUser = null;
-        user = new User(); // reset formulaire
-        email = null;
-        password = null;
-        return "/views/index.xhtml?faces-redirect=true";
-    }
-
-    private List<User> matches;
-
-    public List<User> getMatches() {
-
-        if (loggedUser == null) {
-            return null;
+    public String checkIndex() {
+        if (loggedUser != null) {
+            return "/views/dashboard.xhtml?faces-redirect=true";
         }
-
-        List<User> allUsers = userService.findAllExcept(loggedUser);
-
-        // TRI PAR SCORE (du meilleur au pire)
-        allUsers.sort((u1, u2) ->
-                userService.calculateScore(u2, loggedUser)
-                        - userService.calculateScore(u1, loggedUser)
-        );
-
-        return allUsers;
+        return null;
     }
 
-    public int getScore(User u) {
-        return userService.calculateScore(loggedUser, u);
-    }
+    // ================= CHECK LOGIN (guard) =================
 
     public String checkLogin() {
         if (loggedUser == null) {
@@ -165,27 +140,50 @@ public class UserBean implements Serializable {
         return null;
     }
 
-    public int calculateScore(User u) {
+    // ================= MATCHES =================
+
+    private List<User> matches;
+
+    public List<User> getMatches() {
+        if (loggedUser == null) return null;
+
+        List<User> allUsers = userService.findAllExcept(loggedUser);
+        allUsers.sort((u1, u2) ->
+                userService.calculateScore(u2, loggedUser)
+                        - userService.calculateScore(u1, loggedUser)
+        );
+        return allUsers;
+    }
+
+    public int getScore(User u) {
+        if (loggedUser == null || u == null) return 0;
         return userService.calculateScore(loggedUser, u);
     }
+
+    public int calculateScore(User u) {
+        return getScore(u);
+    }
+
+    // ================= REQUESTS =================
 
     private final RequestService requestService = new RequestService();
 
     public String sendRequest(User receiver) {
-
+        if (loggedUser == null || receiver == null) return null;
         requestService.sendRequest(loggedUser, receiver);
-
-        System.out.println("Request sent to " + receiver.getNom());
-
+        FacesContext.getCurrentInstance().addMessage(null,
+                new FacesMessage(FacesMessage.SEVERITY_INFO,
+                        "Demande envoyée à " + receiver.getNom() + " !", null));
         return null;
     }
 
     public List<Request> getReceivedRequests() {
+        if (loggedUser == null) return null;
         return requestService.getReceivedRequests(loggedUser);
     }
 
-
     public List<Request> getSentRequests() {
+        if (loggedUser == null) return null;
         return requestService.getSentRequests(loggedUser);
     }
 
@@ -199,18 +197,13 @@ public class UserBean implements Serializable {
         return null;
     }
 
-    private String requestView = "received"; // par défaut
+    // ================= REQUEST VIEW TABS =================
 
-    public String getRequestView() {
-        return requestView;
-    }
+    private String requestView = "received";
 
-    public void showReceived() {
-        requestView = "received";
-    }
+    public String getRequestView() { return requestView; }
+    public void setRequestView(String requestView) { this.requestView = requestView; }
 
-    public void showSent() {
-        requestView = "sent";
-    }
-
+    public void showReceived() { requestView = "received"; }
+    public void showSent()     { requestView = "sent"; }
 }
