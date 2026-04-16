@@ -25,7 +25,8 @@ public class UserBean implements Serializable {
     private String email;
     private String password;
 
-    // ================= GETTERS / SETTERS =================
+    // ✅ FIX: cache pour ne pas requêter la BDD à chaque render JSF
+    private List<User> matches;
 
     public User getUser() { return user; }
     public void setUser(User user) { this.user = user; }
@@ -44,17 +45,14 @@ public class UserBean implements Serializable {
     public String save() {
         if (userService.emailExists(user.getEmail())) {
             FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_ERROR,
-                            "Email déjà utilisé", null));
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Email déjà utilisé", null));
             return null;
         }
-
         user.setMotDePasse(hashPassword(user.getMotDePasse()));
         userService.create(user);
-
         loggedUser = user;
         user = new User();
-
+        matches = null;
         return "/views/dashboard.xhtml?faces-redirect=true";
     }
 
@@ -62,22 +60,18 @@ public class UserBean implements Serializable {
 
     public String login() {
         if (email == null || password == null) {
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage("Champs obligatoires"));
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Champs obligatoires"));
             return null;
         }
-
         String hashedPassword = hashPassword(password);
         User u = userService.findByEmailAndPassword(email, hashedPassword);
-
         if (u != null) {
             loggedUser = u;
+            matches = null; // reset cache à chaque login
             return "/views/dashboard.xhtml?faces-redirect=true";
         }
-
         FacesContext.getCurrentInstance().addMessage(null,
-                new FacesMessage(FacesMessage.SEVERITY_ERROR,
-                        "Email ou mot de passe incorrect", null));
+                new FacesMessage(FacesMessage.SEVERITY_ERROR, "Email ou mot de passe incorrect", null));
         return null;
     }
 
@@ -88,7 +82,7 @@ public class UserBean implements Serializable {
         user = new User();
         email = null;
         password = null;
-        // Invalider la session JSF
+        matches = null;
         FacesContext.getCurrentInstance().getExternalContext().invalidateSession();
         return "/index.xhtml?faces-redirect=true";
     }
@@ -96,13 +90,11 @@ public class UserBean implements Serializable {
     // ================= UPDATE PROFILE =================
 
     public String updateProfile() {
-        if (loggedUser == null) {
-            return "/views/login.xhtml?faces-redirect=true";
-        }
+        if (loggedUser == null) return "/views/login.xhtml?faces-redirect=true";
         userService.update(loggedUser);
+        matches = null; // reset cache après modification du profil
         FacesContext.getCurrentInstance().addMessage(null,
-                new FacesMessage(FacesMessage.SEVERITY_INFO,
-                        "Profil mis à jour avec succès !", null));
+                new FacesMessage(FacesMessage.SEVERITY_INFO, "Profil mis à jour avec succès !", null));
         return null;
     }
 
@@ -113,46 +105,36 @@ public class UserBean implements Serializable {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
             byte[] hash = md.digest(password.getBytes());
             StringBuilder hex = new StringBuilder();
-            for (byte b : hash) {
-                hex.append(String.format("%02x", b));
-            }
+            for (byte b : hash) hex.append(String.format("%02x", b));
             return hex.toString();
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
 
-    // ================= CHECK INDEX (redirect if logged in) =================
+    // ================= GUARDS =================
 
     public String checkIndex() {
-        if (loggedUser != null) {
-            return "/views/dashboard.xhtml?faces-redirect=true";
-        }
+        if (loggedUser != null) return "/views/dashboard.xhtml?faces-redirect=true";
         return null;
     }
 
-    // ================= CHECK LOGIN (guard) =================
-
     public String checkLogin() {
-        if (loggedUser == null) {
-            return "/views/login.xhtml?faces-redirect=true";
-        }
+        if (loggedUser == null) return "/views/login.xhtml?faces-redirect=true";
         return null;
     }
 
     // ================= MATCHES =================
 
-    private List<User> matches;
-
     public List<User> getMatches() {
         if (loggedUser == null) return null;
-
-        List<User> allUsers = userService.findAllExcept(loggedUser);
-        allUsers.sort((u1, u2) ->
-                userService.calculateScore(u2, loggedUser)
-                        - userService.calculateScore(u1, loggedUser)
-        );
-        return allUsers;
+        // ✅ FIX: mise en cache — évite une requête BDD à chaque appel JSF
+        if (matches == null) {
+            matches = userService.findAllExcept(loggedUser);
+            matches.sort((u1, u2) ->
+                    userService.calculateScore(u2, loggedUser) - userService.calculateScore(u1, loggedUser));
+        }
+        return matches;
     }
 
     public int getScore(User u) {
@@ -160,9 +142,7 @@ public class UserBean implements Serializable {
         return userService.calculateScore(loggedUser, u);
     }
 
-    public int calculateScore(User u) {
-        return getScore(u);
-    }
+    public int calculateScore(User u) { return getScore(u); }
 
     // ================= REQUESTS =================
 
@@ -172,8 +152,7 @@ public class UserBean implements Serializable {
         if (loggedUser == null || receiver == null) return null;
         requestService.sendRequest(loggedUser, receiver);
         FacesContext.getCurrentInstance().addMessage(null,
-                new FacesMessage(FacesMessage.SEVERITY_INFO,
-                        "Demande envoyée à " + receiver.getNom() + " !", null));
+                new FacesMessage(FacesMessage.SEVERITY_INFO, "Demande envoyée à " + receiver.getNom() + " !", null));
         return null;
     }
 
@@ -197,13 +176,9 @@ public class UserBean implements Serializable {
         return null;
     }
 
-    // ================= REQUEST VIEW TABS =================
-
     private String requestView = "received";
-
     public String getRequestView() { return requestView; }
     public void setRequestView(String requestView) { this.requestView = requestView; }
-
     public void showReceived() { requestView = "received"; }
     public void showSent()     { requestView = "sent"; }
 }

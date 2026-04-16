@@ -10,11 +10,11 @@
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap');
         *{box-sizing:border-box;margin:0;padding:0}
         body{font-family:'DM Sans',system-ui,sans-serif;background:#f5f7f6;min-height:100vh;color:#1a1a1a}
-        nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;background:#fff;border-bottom:1px solid #e4eae8;position:sticky;top:0;z-index:10}
+        nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 4rem;background:#fff;border-bottom:1px solid #e4eae8;position:sticky;top:0;z-index:10}
         .nav-brand{font-size:19px;font-weight:800;color:#0d3d36;letter-spacing:-.5px;display:flex;align-items:center;gap:7px;text-decoration:none}
         .nav-brand::before{content:'';width:8px;height:8px;background:#1d9e75;border-radius:50%;flex-shrink:0}
         .nav-links{display:flex;gap:2rem;list-style:none}
-        .nav-links li{font-size:14px;color:#666}
+        .nav-links li{font-size:15px;color:#666}
         .nav-links li.active{color:#0d3d36;font-weight:700;border-bottom:2px solid #0d3d36;padding-bottom:3px}
         .nav-links a{text-decoration:none;color:inherit;font-weight:500}
         .nav-links a:hover{color:#0d3d36}
@@ -24,17 +24,17 @@
         .profile-pic{width:30px;height:30px;border-radius:50%;background:#0d3d36;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
         .profile-pic img{width:100%;height:100%;object-fit:cover}
 
-        .page-header{max-width:900px;margin:0 auto;padding:3rem 2rem 2rem}
+        .page-header{max-width:1200px;margin:0 auto;padding:3rem 4rem 2rem}
         .page-header h1{font-size:44px;font-weight:800;color:#0d3d36;letter-spacing:-2px;line-height:1.05;margin-bottom:.6rem}
         .page-header p{font-size:14px;color:#7a8e8a;line-height:1.65;max-width:480px}
 
-        .tabs-wrap{max-width:900px;margin:0 auto;padding:0 2rem 1.5rem}
+        .tabs-wrap{max-width:1200px;margin:0 auto;padding:0 4rem 1.5rem}
         .tabs-inner{display:inline-flex;background:#fff;border:1px solid #e4eae8;border-radius:50px;padding:4px;gap:4px}
         .tab-btn{background:none!important;border:none!important;border-radius:50px!important;padding:8px 24px!important;font-size:14px!important;font-weight:600!important;color:#666!important;cursor:pointer!important;font-family:inherit!important;transition:all .15s!important}
         .tab-btn:hover{background:#f0f7f5!important;color:#0d3d36!important}
         .active-tab{background:#0d3d36!important;color:#fff!important}
 
-        .requests-list{max-width:900px;margin:0 auto;padding:0 2rem 4rem}
+        .requests-list{max-width:1200px;margin:0 auto;padding:0 4rem 4rem}
         .request-card{background:#fff;border:1px solid #e4eae8;border-radius:16px;padding:1.25rem 1.5rem;margin-bottom:.75rem;transition:border-color .2s}
         .request-card:hover{border-color:#c2d9d4}
         .rcard-top{display:flex;align-items:center;justify-content:space-between}
@@ -79,7 +79,14 @@
         </ul>
         <div class="nav-right">
             <h:link outcome="/views/profile.xhtml" styleClass="profile-pill">
-                <div class="profile-pic" id="navPic">#{userBean.loggedUser.nom.substring(0,1)}</div>
+                <div class="profile-pic" id="navPic">
+                    <h:panelGroup rendered="#{not empty userBean.loggedUser.photoUrl}">
+                        <img src="#{userBean.loggedUser.photoUrl}" alt="photo" />
+                    </h:panelGroup>
+                    <h:panelGroup rendered="#{empty userBean.loggedUser.photoUrl}">
+                        #{userBean.loggedUser.nom.substring(0,1)}
+                    </h:panelGroup>
+                </div>
                 #{userBean.loggedUser.nom}
             </h:link>
         </div>

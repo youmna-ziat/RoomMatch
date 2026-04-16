@@ -1,6 +1,5 @@
 package ma.tp.roommatch.model;
 
-
 import jakarta.persistence.*;
 
 @Entity
@@ -16,16 +15,18 @@ public class User {
     private String motDePasse;
 
     private double budget;
-    private String proprete;   // faible / moyen / élevé
-    private String habitudes;  // fumeur / non-fumeur
-    private String horaires;   // matinal / nocturne
+    private String proprete;
+    private String habitudes;
+    private String horaires;
 
     @Column(length = 500)
     private String description;
 
-    public User() {}
+    // ✅ Photo stockée en base (base64). Hibernate crée la colonne automatiquement.
+    @Column(columnDefinition = "MEDIUMTEXT")
+    private String photoUrl;
 
-    // Getters & Setters
+    public User() {}
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
@@ -53,4 +54,7 @@ public class User {
 
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
+
+    public String getPhotoUrl() { return photoUrl; }
+    public void setPhotoUrl(String photoUrl) { this.photoUrl = photoUrl; }
 }

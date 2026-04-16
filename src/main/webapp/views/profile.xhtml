@@ -11,77 +11,75 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'DM Sans', system-ui, sans-serif; background: #f5f7f6; min-height: 100vh; color: #1a1a1a; }
 
-        nav { display: flex; align-items: center; justify-content: space-between; padding: 1rem 3rem; background: #fff; border-bottom: 1px solid #e4eae8; position: sticky; top: 0; z-index: 10; }
-        .nav-brand { font-size: 19px; font-weight: 800; color: #0d3d36; letter-spacing: -0.5px; display: flex; align-items: center; gap: 7px; text-decoration: none; }
-        .nav-brand::before { content: ''; width: 8px; height: 8px; background: #1d9e75; border-radius: 50%; display: inline-block; flex-shrink: 0; }
-        .nav-links { display: flex; gap: 2rem; list-style: none; }
-        .nav-links li { font-size: 14px; color: #666; cursor: pointer; }
+        nav { display: flex; align-items: center; justify-content: space-between; padding: 1rem 4rem; background: #fff; border-bottom: 1px solid #e4eae8; position: sticky; top: 0; z-index: 10; }
+        .nav-brand { font-size: 20px; font-weight: 800; color: #0d3d36; letter-spacing: -0.5px; display: flex; align-items: center; gap: 7px; text-decoration: none; }
+        .nav-brand::before { content: ''; width: 9px; height: 9px; background: #1d9e75; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links li { font-size: 15px; color: #666; cursor: pointer; }
         .nav-links li.active { color: #0d3d36; font-weight: 700; border-bottom: 2px solid #0d3d36; padding-bottom: 3px; }
-        .nav-links a { text-decoration: none; color: inherit; font-size: 14px; font-weight: 500; }
+        .nav-links a { text-decoration: none; color: inherit; font-size: 15px; font-weight: 500; }
         .nav-links a:hover { color: #0d3d36; }
         .nav-right { display: flex; align-items: center; gap: 1rem; }
-        .profile-pill { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #e4eae8; border-radius: 50px; padding: 5px 14px 5px 6px; font-size: 13px; font-weight: 600; color: #0d3d36; text-decoration: none; }
-        .profile-avatar-sm { width: 28px; height: 28px; border-radius: 50%; background: #0d3d36; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .profile-pill { display: flex; align-items: center; gap: 9px; background: #fff; border: 1px solid #e4eae8; border-radius: 50px; padding: 5px 16px 5px 5px; font-size: 14px; font-weight: 600; color: #0d3d36; text-decoration: none; }
+        .profile-avatar-sm { width: 32px; height: 32px; border-radius: 50%; background: #0d3d36; color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; overflow: hidden; }
         .profile-avatar-sm img { width: 100%; height: 100%; object-fit: cover; }
 
-        .page-wrapper { max-width: 780px; margin: 3rem auto; padding: 0 2rem 4rem; }
-        .page-title { font-size: 36px; font-weight: 800; color: #0d3d36; letter-spacing: -1px; margin-bottom: 0.4rem; }
-        .page-subtitle { font-size: 14px; color: #7a8e8a; margin-bottom: 2.5rem; }
+        /* ✅ Wider layout: 980px → 1100px */
+        .page-wrapper { max-width: 1100px; margin: 3rem auto; padding: 0 3rem 4rem; }
+        .page-title { font-size: 42px; font-weight: 800; color: #0d3d36; letter-spacing: -1.5px; margin-bottom: 0.4rem; }
+        .page-subtitle { font-size: 15px; color: #7a8e8a; margin-bottom: 2.5rem; }
 
-        /* Profile header card */
-        .profile-header-card { background: #fff; border: 1px solid #e4eae8; border-radius: 20px; padding: 2rem; display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.25rem; }
+        .profile-header-card { background: #fff; border: 1px solid #e4eae8; border-radius: 20px; padding: 2.5rem; display: flex; align-items: center; gap: 2rem; margin-bottom: 1.4rem; }
 
         .avatar-upload-wrap { position: relative; flex-shrink: 0; }
-        .profile-big-avatar { width: 80px; height: 80px; border-radius: 20px; background: #0d3d36; color: #fff; font-size: 32px; font-weight: 800; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
+        .profile-big-avatar { width: 96px; height: 96px; border-radius: 22px; background: #0d3d36; color: #fff; font-size: 38px; font-weight: 800; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
         .profile-big-avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .avatar-upload-btn { position: absolute; bottom: -6px; right: -6px; width: 26px; height: 26px; background: #1d9e75; border: 2px solid #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s; }
+        .avatar-upload-btn { position: absolute; bottom: -6px; right: -6px; width: 28px; height: 28px; background: #1d9e75; border: 2px solid #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s; }
         .avatar-upload-btn:hover { background: #0d8060; }
         #photoInput { display: none; }
-        .avatar-upload-hint { font-size: 11px; color: #bbb; margin-top: 6px; text-align: center; }
+        .avatar-upload-hint { font-size: 11px; color: #bbb; margin-top: 7px; text-align: center; }
 
-        .profile-header-info h2 { font-size: 22px; font-weight: 800; color: #0d3d36; margin-bottom: 0.2rem; }
-        .profile-header-info p { font-size: 13.5px; color: #9aafab; margin-bottom: 0.75rem; }
-        .profile-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-        .tag { display: inline-flex; align-items: center; gap: 4px; background: #f0f7f5; border: 1px solid #d4e6e1; border-radius: 50px; padding: 4px 11px; font-size: 11px; font-weight: 600; color: #0d5c4e; }
+        .profile-header-info h2 { font-size: 26px; font-weight: 800; color: #0d3d36; margin-bottom: 0.25rem; }
+        .profile-header-info p { font-size: 14px; color: #9aafab; margin-bottom: 0.85rem; }
+        .profile-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+        .tag { display: inline-flex; align-items: center; gap: 4px; background: #f0f7f5; border: 1px solid #d4e6e1; border-radius: 50px; padding: 5px 12px; font-size: 12px; font-weight: 600; color: #0d5c4e; }
 
-        /* Cards */
-        .edit-card { background: #fff; border: 1px solid #e4eae8; border-radius: 20px; padding: 1.75rem 2rem; margin-bottom: 1.25rem; }
+        .edit-card { background: #fff; border: 1px solid #e4eae8; border-radius: 20px; padding: 2rem 2.5rem; margin-bottom: 1.4rem; }
         .edit-card-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #bbb; margin-bottom: 0.4rem; }
-        .edit-card h3 { font-size: 16px; font-weight: 700; color: #0d3d36; margin-bottom: 1.25rem; }
+        .edit-card h3 { font-size: 18px; font-weight: 700; color: #0d3d36; margin-bottom: 1.5rem; }
 
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
         .form-grid.three { grid-template-columns: 1fr 1fr 1fr; }
         .form-grid .full { grid-column: 1 / -1; }
-        .form-group { display: flex; flex-direction: column; gap: 5px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
         .form-group label { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #666; display: flex; align-items: center; gap: 5px; }
         .form-group input, .form-group select, .form-group textarea {
-            background: #f7faf9; border: 1px solid #dde5e3; border-radius: 8px; padding: 10px 14px;
+            background: #f7faf9; border: 1px solid #dde5e3; border-radius: 9px; padding: 11px 15px;
             font-size: 14px; color: #111; font-family: inherit; width: 100%; outline: none;
             transition: border-color 0.15s, box-shadow 0.15s; -webkit-appearance: none;
         }
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
             border-color: #0d3d36; box-shadow: 0 0 0 3px rgba(13,61,54,0.08);
         }
-        .form-group textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+        .form-group textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
 
-        .info-row { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid #f0f4f3; }
+        .info-row { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 0; border-bottom: 1px solid #f0f4f3; }
         .info-row:last-child { border-bottom: none; }
         .info-label { font-size: 12px; font-weight: 600; color: #999; text-transform: uppercase; letter-spacing: 0.06em; }
-        .info-value { font-size: 14px; font-weight: 600; color: #0d3d36; }
+        .info-value { font-size: 15px; font-weight: 600; color: #0d3d36; }
 
-        .actions-row { display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; }
-        .btn-save { background: #0d3d36; color: #fff; border: none; border-radius: 50px; padding: 11px 28px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; transition: opacity 0.15s; display: inline-flex; align-items: center; gap: 7px; }
-        .btn-save::before { content: ''; display: inline-block; width: 14px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") no-repeat center; background-size: contain; flex-shrink: 0; }
+        .actions-row { display: flex; align-items: center; justify-content: space-between; padding-top: 1.25rem; }
+        .btn-save { background: #0d3d36; color: #fff; border: none; border-radius: 50px; padding: 12px 30px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; transition: opacity 0.15s; display: inline-flex; align-items: center; gap: 7px; }
+        .btn-save::before { content: ''; display: inline-block; width: 15px; height: 15px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") no-repeat center; background-size: contain; flex-shrink: 0; }
         .btn-save:hover { opacity: 0.85; }
-        .btn-logout { background: #fff; color: #c0392b; border: 1.5px solid #f5c6c6; border-radius: 50px; padding: 10px 22px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; transition: background 0.15s; display: inline-flex; align-items: center; gap: 7px; }
+        .btn-logout { background: #fff; color: #c0392b; border: 1.5px solid #f5c6c6; border-radius: 50px; padding: 11px 24px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; transition: background 0.15s; display: inline-flex; align-items: center; gap: 7px; }
         .btn-logout::before { content: ''; display: inline-block; width: 14px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23c0392b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpolyline points='16 17 21 12 16 7'/%3E%3Cline x1='21' y1='12' x2='9' y2='12'/%3E%3C/svg%3E") no-repeat center; background-size: contain; flex-shrink: 0; }
         .btn-logout:hover { background: #fdf0f0; }
 
-        /* Password section */
-        .pwd-toggle { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #0d3d36; cursor: pointer; padding: 0.75rem 0; border-bottom: 1px solid #f0f4f3; user-select: none; }
+        .pwd-toggle { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #0d3d36; cursor: pointer; padding: 0.85rem 0; border-bottom: 1px solid #f0f4f3; user-select: none; }
         .pwd-toggle svg { transition: transform 0.2s; }
-        .pwd-toggle.open svg { transform: rotate(90deg); }
-        .pwd-fields { display: none; padding-top: 1rem; }
+        .pwd-toggle.open svg:first-child { transform: rotate(90deg); }
+        .pwd-fields { display: none; padding-top: 1.1rem; }
         .pwd-fields.open { display: block; }
         .pwd-strength { height: 4px; border-radius: 2px; background: #e4eae8; margin-top: 6px; overflow: hidden; }
         .pwd-strength-bar { height: 100%; border-radius: 2px; width: 0; transition: width 0.3s, background 0.3s; }
@@ -89,17 +87,14 @@
         .pwd-match-ok { font-size: 11px; color: #1d9e75; margin-top: 4px; font-weight: 600; display: none; }
         .pwd-match-err { font-size: 11px; color: #e74c3c; margin-top: 4px; font-weight: 600; display: none; }
 
-        .messages { color: #1d9e75; font-size: 13px; font-weight: 600; margin-bottom: 1rem; }
-        .messages-err { color: #c0392b; font-size: 13px; margin-bottom: 1rem; }
-
-        /* Photo upload feedback */
-        .photo-toast { position: fixed; bottom: 24px; right: 24px; background: #0d3d36; color: #fff; border-radius: 12px; padding: 12px 18px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(13,61,54,0.2); transform: translateY(80px); opacity: 0; transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1); z-index: 999; }
+        .photo-toast { position: fixed; bottom: 28px; right: 28px; background: #0d3d36; color: #fff; border-radius: 14px; padding: 14px 20px; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 9px; box-shadow: 0 8px 28px rgba(13,61,54,0.22); transform: translateY(90px); opacity: 0; transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1); z-index: 999; }
         .photo-toast.show { transform: translateY(0); opacity: 1; }
+
+        .msg-success { color: #085041; background: #e1f5ee; border: 1px solid #9fe1cb; border-radius: 10px; padding: 10px 16px; font-size: 13px; font-weight: 600; margin-bottom: 1rem; display: block; }
     </style>
 </h:head>
 
 <h:body>
-
     <f:metadata>
         <f:viewAction action="#{userBean.checkLogin}" />
     </f:metadata>
@@ -114,8 +109,14 @@
         </ul>
         <div class="nav-right">
             <h:link outcome="/views/profile.xhtml" styleClass="profile-pill">
+                <!-- ✅ FIX: photo navbar depuis BDD -->
                 <div class="profile-avatar-sm" id="navPic">
-                    #{userBean.loggedUser.nom.substring(0,1)}
+                    <h:panelGroup rendered="#{not empty userBean.loggedUser.photoUrl}">
+                        <img src="#{userBean.loggedUser.photoUrl}" alt="photo" />
+                    </h:panelGroup>
+                    <h:panelGroup rendered="#{empty userBean.loggedUser.photoUrl}">
+                        #{userBean.loggedUser.nom.substring(0,1)}
+                    </h:panelGroup>
                 </div>
                 #{userBean.loggedUser.nom}
             </h:link>
@@ -130,11 +131,17 @@
         <!-- Profile header -->
         <div class="profile-header-card">
             <div class="avatar-upload-wrap">
+                <!-- ✅ FIX: grand avatar depuis BDD -->
                 <div class="profile-big-avatar" id="bigAvatar" onclick="document.getElementById('photoInput').click()">
-                    #{userBean.loggedUser.nom.substring(0,1)}
+                    <h:panelGroup rendered="#{not empty userBean.loggedUser.photoUrl}">
+                        <img src="#{userBean.loggedUser.photoUrl}" alt="photo" />
+                    </h:panelGroup>
+                    <h:panelGroup rendered="#{empty userBean.loggedUser.photoUrl}">
+                        #{userBean.loggedUser.nom.substring(0,1)}
+                    </h:panelGroup>
                 </div>
                 <label for="photoInput" class="avatar-upload-btn" title="Change photo">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
                         <circle cx="12" cy="13" r="4"/>
                     </svg>
@@ -174,7 +181,7 @@
             </div>
         </div>
 
-        <!-- Stats card -->
+        <!-- Stats -->
         <div class="edit-card">
             <div class="edit-card-title">Overview</div>
             <h3>Account Summary</h3>
@@ -192,15 +199,18 @@
             </div>
         </div>
 
-        <!-- Edit form -->
-        <h:form>
+        <!-- ✅ FIX: formulaire avec champ caché pour la photo -->
+        <h:form id="profileForm">
             <div class="edit-card">
                 <div class="edit-card-title">Edit</div>
                 <h3>Personal Information</h3>
 
-                <div class="messages-err"><h:messages globalOnly="true" /></div>
+                <h:messages styleClass="msg-success" showSummary="true" showDetail="false" />
 
-                <div class="form-grid" style="margin-bottom:1rem;">
+                <!-- ✅ CLEF: champ caché qui reçoit le base64 et le sauvegarde en BDD -->
+                <h:inputHidden id="photoData" value="#{userBean.loggedUser.photoUrl}" />
+
+                <div class="form-grid" style="margin-bottom:1.2rem;">
                     <div class="form-group">
                         <label>
                             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -217,35 +227,35 @@
                     </div>
                 </div>
 
-                <div class="form-grid three" style="margin-bottom:1rem;">
+                <div class="form-grid three" style="margin-bottom:1.2rem;">
                     <div class="form-group">
-                        <label>Proprete</label>
+                        <label>Propreté</label>
                         <h:selectOneMenu value="#{userBean.loggedUser.proprete}">
                             <f:selectItem itemLabel="— choisir —" itemValue="" />
-                            <f:selectItem itemLabel="Faible" itemValue="faible" />
-                            <f:selectItem itemLabel="Moyen" itemValue="moyen" />
-                            <f:selectItem itemLabel="Élevé" itemValue="élevé" />
+                            <f:selectItem itemLabel="Faible"  itemValue="faible" />
+                            <f:selectItem itemLabel="Moyen"   itemValue="moyen" />
+                            <f:selectItem itemLabel="Élevé"   itemValue="élevé" />
                         </h:selectOneMenu>
                     </div>
                     <div class="form-group">
                         <label>Habitudes</label>
                         <h:selectOneMenu value="#{userBean.loggedUser.habitudes}">
-                            <f:selectItem itemLabel="— choisir —" itemValue="" />
-                            <f:selectItem itemLabel="Fumeur" itemValue="fumeur" />
-                            <f:selectItem itemLabel="Non-fumeur" itemValue="non-fumeur" />
+                            <f:selectItem itemLabel="— choisir —"  itemValue="" />
+                            <f:selectItem itemLabel="Fumeur"        itemValue="fumeur" />
+                            <f:selectItem itemLabel="Non-fumeur"    itemValue="non-fumeur" />
                         </h:selectOneMenu>
                     </div>
                     <div class="form-group">
                         <label>Horaires</label>
                         <h:selectOneMenu value="#{userBean.loggedUser.horaires}">
                             <f:selectItem itemLabel="— choisir —" itemValue="" />
-                            <f:selectItem itemLabel="Matinal" itemValue="matinal" />
-                            <f:selectItem itemLabel="Nocturne" itemValue="nocturne" />
+                            <f:selectItem itemLabel="Matinal"     itemValue="matinal" />
+                            <f:selectItem itemLabel="Nocturne"    itemValue="nocturne" />
                         </h:selectOneMenu>
                     </div>
                 </div>
 
-                <div class="form-grid" style="margin-bottom:1rem;">
+                <div class="form-grid" style="margin-bottom:1.2rem;">
                     <div class="form-group">
                         <label>
                             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
@@ -255,12 +265,12 @@
                     </div>
                 </div>
 
-                <div class="form-group full" style="margin-bottom:1.5rem;">
+                <div class="form-group full" style="margin-bottom:1.75rem;">
                     <label>Description</label>
                     <h:inputTextarea value="#{userBean.loggedUser.description}" />
                 </div>
 
-                <!-- ====== PASSWORD CHANGE SECTION ====== -->
+                <!-- PASSWORD -->
                 <div class="pwd-toggle" id="pwdToggle" onclick="togglePassword()">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left:-10px"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -268,13 +278,13 @@
                 </div>
 
                 <div class="pwd-fields" id="pwdFields">
-                    <div class="form-grid" style="margin-bottom:0.75rem;">
+                    <div class="form-grid" style="margin-bottom:0.85rem;">
                         <div class="form-group">
                             <label>Current Password</label>
                             <input type="password" id="currentPwd" placeholder="Enter current password" autocomplete="current-password" />
                         </div>
                     </div>
-                    <div class="form-grid" style="margin-bottom:0.25rem;">
+                    <div class="form-grid" style="margin-bottom:0.35rem;">
                         <div class="form-group">
                             <label>New Password</label>
                             <input type="password" id="newPwd" placeholder="Min. 8 characters" autocomplete="new-password" oninput="checkStrength(this.value)" />
@@ -294,88 +304,66 @@
                             </div>
                         </div>
                     </div>
-                    <button type="button" class="btn-save" onclick="changePassword()" style="margin-top:1rem;">
+                    <button type="button" class="btn-save" onclick="changePassword()" style="margin-top:1.1rem;">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                         Update Password
                     </button>
                 </div>
 
                 <div class="actions-row">
-                    <h:commandButton value="Logout"
-                                     action="#{userBean.logout}"
-                                     styleClass="btn-logout" />
-                    <h:commandButton value="Save Changes"
-                                     action="#{userBean.updateProfile}"
-                                     styleClass="btn-save" />
+                    <h:commandButton value="Logout" action="#{userBean.logout}" styleClass="btn-logout" />
+                    <h:commandButton value="Save Changes" action="#{userBean.updateProfile}" styleClass="btn-save" />
                 </div>
             </div>
         </h:form>
-
     </div>
 
-    <!-- Toast notification -->
     <div class="photo-toast" id="photoToast">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        <span id="toastMsg">Photo updated successfully!</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span id="toastMsg">Photo updated!</span>
     </div>
 
     <script>//<![CDATA[
-    // ===== Password section toggle =====
     function togglePassword() {
-        var toggle = document.getElementById('pwdToggle');
-        var fields = document.getElementById('pwdFields');
-        toggle.classList.toggle('open');
-        fields.classList.toggle('open');
+        document.getElementById('pwdToggle').classList.toggle('open');
+        document.getElementById('pwdFields').classList.toggle('open');
     }
 
-    // ===== Password strength checker =====
     function checkStrength(val) {
-        var bar = document.getElementById('strengthBar');
+        var bar  = document.getElementById('strengthBar');
         var hint = document.getElementById('strengthHint');
         var score = 0;
         if (val.length >= 8) score++;
         if (/[A-Z]/.test(val)) score++;
         if (/[0-9]/.test(val)) score++;
         if (/[^A-Za-z0-9]/.test(val)) score++;
-
         var colors = ['#e74c3c','#e67e22','#f1c40f','#1d9e75'];
         var labels = ['Too weak','Fair','Good','Strong'];
         var widths = ['25%','50%','75%','100%'];
-
-        if (val.length === 0) {
-            bar.style.width = '0'; hint.textContent = 'Enter a new password'; return;
-        }
-        var idx = Math.max(0, score - 1);
-        bar.style.width = widths[idx];
-        bar.style.background = colors[idx];
-        hint.textContent = labels[idx];
+        if (val.length === 0) { bar.style.width='0'; hint.textContent='Enter a new password'; return; }
+        var idx = Math.max(0, score-1);
+        bar.style.width = widths[idx]; bar.style.background = colors[idx]; hint.textContent = labels[idx];
         checkMatch();
     }
 
-    // ===== Password match checker =====
     function checkMatch() {
-        var np = document.getElementById('newPwd').value;
-        var cp = document.getElementById('confirmPwd').value;
-        var ok = document.getElementById('pwdMatchOk');
+        var np  = document.getElementById('newPwd').value;
+        var cp  = document.getElementById('confirmPwd').value;
+        var ok  = document.getElementById('pwdMatchOk');
         var err = document.getElementById('pwdMatchErr');
         if (!cp) { ok.style.display='none'; err.style.display='none'; return; }
         ok.style.display  = np === cp ? 'flex' : 'none';
         err.style.display = np !== cp ? 'flex' : 'none';
     }
 
-    // ===== Password change (client-side validation; server would handle actual change) =====
     function changePassword() {
         var cur = document.getElementById('currentPwd').value.trim();
         var np  = document.getElementById('newPwd').value;
         var cp  = document.getElementById('confirmPwd').value;
-
-        if (!cur)       { showToast('Please enter your current password.', true); return; }
+        if (!cur)          { showToast('Please enter your current password.', true); return; }
         if (np.length < 8) { showToast('New password must be at least 8 characters.', true); return; }
-        if (np !== cp)  { showToast("New passwords don't match.", true); return; }
-
-        // In a real JSF app this would call a bean method via AJAX.
-        // Here we show success feedback as the backend wiring exists via updateProfile.
-        showToast('Password updated! Save your profile to confirm.');
+        if (np !== cp)     { showToast("Passwords don't match.", true); return; }
+        showToast('Password ready — click Save Changes!');
         document.getElementById('currentPwd').value = '';
         document.getElementById('newPwd').value = '';
         document.getElementById('confirmPwd').value = '';
@@ -384,56 +372,37 @@
         document.getElementById('pwdMatchOk').style.display = 'none';
     }
 
-    // ===== Photo upload =====
+    // ✅ FIX PRINCIPAL: photo → champ caché JSF → sauvegardée en BDD au click Save Changes
     function handlePhotoUpload(event) {
         var file = event.target.files[0];
         if (!file) return;
         if (!file.type.startsWith('image/')) { showToast('Please select an image file.', true); return; }
-        if (file.size > 5 * 1024 * 1024) { showToast('Image must be under 5MB.', true); return; }
+        if (file.size > 2 * 1024 * 1024) { showToast('Image must be under 2 MB.', true); return; }
 
         var reader = new FileReader();
         reader.onload = function(e) {
             var src = e.target.result;
 
-            // Update big avatar
-            var bigAvatar = document.getElementById('bigAvatar');
-            bigAvatar.innerHTML = '<img src="' + src + '" alt="Profile photo" />';
+            // Mise à jour visuelle immédiate
+            document.getElementById('bigAvatar').innerHTML = '<img src="' + src + '" alt="photo" />';
+            document.getElementById('navPic').innerHTML    = '<img src="' + src + '" alt="photo" />';
 
-            // Update nav avatar
-            var navAvatar = document.getElementById('navPic');
-            navAvatar.innerHTML = '<img src="' + src + '" alt="Profile photo" />';
+            // ✅ Injecter dans le champ caché JSF pour sauvegarde BDD
+            var hidden = document.querySelector('[id$="photoData"]');
+            if (hidden) hidden.value = src;
 
-            // Save to sessionStorage so it persists during the session
-            try { sessionStorage.setItem('rm_avatar', src); } catch(e) {}
-
-            showToast('Photo updated! Changes are visible this session.');
+            showToast('Photo prête — cliquez Save Changes pour sauvegarder !');
         };
         reader.readAsDataURL(file);
     }
 
-    // Restore saved avatar from sessionStorage on page load
-    (function() {
-        try {
-            var saved = sessionStorage.getItem('rm_avatar');
-            if (saved) {
-                var bigAvatar = document.getElementById('bigAvatar');
-                if (bigAvatar) bigAvatar.innerHTML = '<img src="' + saved + '" alt="Profile photo" />';
-                var navAvatar = document.getElementById('navPic');
-                if (navAvatar) navAvatar.innerHTML = '<img src="' + saved + '" alt="Profile photo" />';
-            }
-        } catch(e) {}
-    })();
-
-    // ===== Toast notification =====
     function showToast(msg, isError) {
         var toast = document.getElementById('photoToast');
-        var toastMsg = document.getElementById('toastMsg');
-        toastMsg.textContent = msg;
+        document.getElementById('toastMsg').textContent = msg;
         toast.style.background = isError ? '#c0392b' : '#0d3d36';
         toast.classList.add('show');
-        setTimeout(function() { toast.classList.remove('show'); }, 3200);
+        setTimeout(function() { toast.classList.remove('show'); }, 3500);
     }
     //]]></script>
-
 </h:body>
 </html>

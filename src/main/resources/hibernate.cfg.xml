@@ -4,36 +4,23 @@
 
 <hibernate-configuration>
     <session-factory>
-
-        <!-- Connexion DB -->
-        <property name="hibernate.connection.driver_class">
-            com.mysql.cj.jdbc.Driver
-        </property>
-
-        <property name="hibernate.connection.url">
-            jdbc:mysql://localhost:3306/roommatch_db?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true
-        </property>
-
+        <!--  Connexion DB  -->
+        <property name="hibernate.connection.driver_class"> com.mysql.cj.jdbc.Driver </property>
+        <property name="hibernate.connection.url"> jdbc:mysql://localhost:3306/roommatch_db?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true </property>
         <property name="hibernate.connection.username">root</property>
         <property name="hibernate.connection.password">youmi28</property>
-
-        <!-- Dialect MySQL -->
-        <property name="hibernate.dialect">
-            org.hibernate.dialect.MySQLDialect
-        </property>
-
-        <!-- Hibernate Options -->
+        <!--  Dialect MySQL 8  -->
+        <property name="hibernate.dialect"> org.hibernate.dialect.MySQL8Dialect </property>
+        <!--  Hibernate Options  -->
         <property name="hibernate.show_sql">true</property>
+        <!--  ✅ update : Hibernate va ajouter la colonne photoUrl automatiquement  -->
         <property name="hibernate.hbm2ddl.auto">update</property>
         <property name="hibernate.connection.characterEncoding">UTF-8</property>
         <property name="hibernate.connection.useUnicode">true</property>
-
-        <!-- Connection pool basique -->
+        <!--  Connection pool basique  -->
         <property name="hibernate.connection.pool_size">5</property>
-
         <mapping class="ma.tp.roommatch.model.User"/>
         <mapping class="ma.tp.roommatch.model.Request"/>
         <mapping class="ma.tp.roommatch.model.Room"/>
-
     </session-factory>
 </hibernate-configuration>

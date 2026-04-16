@@ -12,7 +12,7 @@
         body{font-family:'DM Sans',system-ui,sans-serif;background:#f5f7f6;min-height:100vh;color:#1a1a1a}
 
         /* ── NAV ── */
-        nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;background:#fff;border-bottom:1px solid #e4eae8;position:sticky;top:0;z-index:10}
+        nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 4rem;background:#fff;border-bottom:1px solid #e4eae8;position:sticky;top:0;z-index:10}
         .nav-brand{font-size:19px;font-weight:800;color:#0d3d36;letter-spacing:-.5px;display:flex;align-items:center;gap:7px;text-decoration:none}
         .nav-brand::before{content:'';width:8px;height:8px;background:#1d9e75;border-radius:50%;flex-shrink:0}
         .nav-links{display:flex;gap:2rem;list-style:none}
@@ -27,7 +27,7 @@
         .profile-pic img{width:100%;height:100%;object-fit:cover}
 
         /* ── PAGE LAYOUT ── */
-        .page{max-width:1000px;margin:2rem auto;padding:0 2rem 4rem;display:grid;grid-template-columns:300px 1fr;gap:1.25rem;height:calc(100vh - 140px)}
+        .page{max-width:1400px;margin:2rem auto;padding:0 3rem 4rem;display:grid;grid-template-columns:300px 1fr;gap:1.25rem;height:calc(100vh - 140px)}
 
         /* ── CONVERSATION LIST ── */
         .conv-panel{background:#fff;border:1px solid #e4eae8;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
@@ -104,7 +104,14 @@
         </ul>
         <div class="nav-right">
             <h:link outcome="/views/profile.xhtml" styleClass="profile-pill">
-                <div class="profile-pic" id="navPic">#{userBean.loggedUser.nom.substring(0,1)}</div>
+                <div class="profile-pic" id="navPic">
+                    <h:panelGroup rendered="#{not empty userBean.loggedUser.photoUrl}">
+                        <img src="#{userBean.loggedUser.photoUrl}" alt="photo" />
+                    </h:panelGroup>
+                    <h:panelGroup rendered="#{empty userBean.loggedUser.photoUrl}">
+                        #{userBean.loggedUser.nom.substring(0,1)}
+                    </h:panelGroup>
+                </div>
                 #{userBean.loggedUser.nom}
             </h:link>
         </div>
